@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: precise-tanvi-a1f8b4a15f-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-d6c782-coll-d728be8400954dcda526cdc0b54526b7/ # e.g. /infallible-naveen-... precise-tanvi-a1f8b4a15f/
+  scaleTargetRef:
+    name: precise-tanvi-a1f8b4a15f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: precise-tanvi-a1f8b4a15f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: precise-tanvi-a1f8b4a15f-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: precise-tanvi-a1f8b4a15f
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
